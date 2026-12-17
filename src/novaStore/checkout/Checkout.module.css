@@ -1,0 +1,493 @@
+.checkout {
+    width: 92%;
+    max-width: 1450px;
+    margin: 45px auto 70px;
+    color: #111;
+    animation: slideUp 0.7s ease both;
+}
+
+/* Page Heading */
+
+.heading {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 38px;
+}
+
+.heading h1 {
+    font-size: 42px;
+    margin: 0;
+    font-weight: 700;
+}
+
+.heading p {
+    font-size: 17px;
+    margin: 5px 0 0;
+    color: #555;
+}
+
+.backBtn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    transition: transform 0.3s ease;
+}
+
+.backBtn:hover {
+    transform: translateX(-5px);
+}
+
+
+/* Main Layout */
+
+.checkoutLayout {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 30px;
+    align-items: start;
+}
+
+.checkoutDetails {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+
+/* Sections */
+
+.section,
+.orderSummary {
+    border: 1px solid #d5d5d5;
+    border-radius: 17px;
+    padding: 25px;
+    background: #fff;
+}
+
+.section h2 {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 27px;
+    margin: 0 0 26px;
+}
+
+.section h2 span {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #080808;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 21px;
+}
+
+
+/* Input Fields */
+
+.inputGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 20px;
+}
+
+.inputGroup {
+    height: 57px;
+    border: 1px solid #c9c9c9;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    padding: 0 17px;
+    gap: 15px;
+    transition: border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.inputGroup svg {
+    width: 24px;
+    min-width: 24px;
+    color: #444;
+}
+
+.inputGroup input,
+.inputGroup textarea {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 16px;
+    font-family: inherit;
+    color: #111;
+}
+
+.inputGroup:focus-within {
+    border-color: #111;
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.06);
+}
+
+.inputGroup input::placeholder,
+.inputGroup textarea::placeholder {
+    color: #777;
+}
+
+.fullWidth {
+    grid-column: 1 / -1;
+}
+
+.addressInput {
+    height: 88px;
+    align-items: flex-start;
+    padding-top: 16px;
+}
+
+.addressInput textarea {
+    height: 65px;
+    resize: vertical;
+}
+
+
+/* Payment Method */
+
+.paymentOption {
+    min-height: 83px;
+    border: 1px solid #c9c9c9;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 15px 20px;
+    cursor: pointer;
+    transition: background 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.paymentOption:hover {
+    background: #f8f8f8;
+    border-color: #111;
+}
+
+.paymentOption input {
+    width: 20px;
+    height: 20px;
+    accent-color: #080808;
+    cursor: pointer;
+}
+
+.paymentOption h3 {
+    font-size: 19px;
+    margin: 0 0 5px;
+}
+
+.paymentOption p {
+    color: #666;
+    font-size: 15px;
+    margin: 0;
+}
+
+
+/* Order Summary */
+
+.orderSummary {
+    padding: 25px;
+    position: sticky;
+    top: 25px;
+}
+
+.orderSummary>h2 {
+    font-size: 28px;
+    margin: 0 0 25px;
+}
+
+.productsList {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.product {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.productImage {
+    width: 110px;
+    height: 85px;
+    flex-shrink: 0;
+    border-radius: 13px;
+    background: #f3f3f3;
+    overflow: hidden;
+}
+
+.productImage img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.productInfo {
+    flex: 1;
+    min-width: 0;
+}
+
+.productInfo h3 {
+    font-size: 20px;
+    margin: 0 0 5px;
+}
+
+.productInfo p {
+    font-size: 16px;
+    color: #666;
+    margin: 0;
+}
+
+.product>strong {
+    font-size: 19px;
+    white-space: nowrap;
+}
+
+.emptyCart {
+    color: #777;
+}
+
+
+/* Price Details */
+
+.priceDetails {
+    border-top: 1px solid #ccc;
+    border-bottom: 1px solid #ccc;
+    padding: 23px 0;
+    margin-top: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.priceDetails div,
+.total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.priceDetails span,
+.priceDetails strong {
+    font-size: 19px;
+}
+
+.total {
+    margin: 22px 0 30px;
+}
+
+.total h3 {
+    font-size: 27px;
+    margin: 0;
+}
+
+.total strong {
+    font-size: 29px;
+}
+
+
+/* Place Order Button */
+
+.placeOrder {
+    width: 100%;
+    height: 68px;
+    background: #080808;
+    color: white;
+    border: none;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    font-size: 21px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.placeOrder:hover:not(:disabled) {
+    background: #333;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+}
+
+.placeOrder:active:not(:disabled) {
+    transform: scale(0.98);
+}
+
+.placeOrder:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Order Success */
+
+.successMessage {
+    max-width: 650px;
+    margin: 70px auto;
+    padding: 45px 30px;
+    text-align: center;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    animation: slideUp 0.6s ease;
+}
+
+.successIcon {
+    margin-bottom: 20px;
+}
+
+.successMessage h2 {
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.successMessage p {
+    color: #666;
+    margin: 10px 0;
+    line-height: 1.6;
+}
+
+.orderID {
+    margin: 25px 0;
+    padding: 15px;
+    background: #f5f5f5;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    overflow-wrap: anywhere;
+}
+
+.orderID strong {
+    font-size: 14px;
+}
+
+.successMessage h3 {
+    margin-bottom: 25px;
+}
+
+.errorMessage {
+    color: #c62828;
+    font-size: 14px;
+    margin: 12px 0;
+    line-height: 1.5;
+}
+
+
+
+/* Slide Up Animation */
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* Responsive Design */
+
+@media (max-width: 900px) {
+
+    .checkoutLayout {
+        grid-template-columns: 1fr;
+    }
+
+    .orderSummary {
+        position: static;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .checkout {
+        width: 94%;
+        margin-top: 30px;
+    }
+
+    .heading {
+        gap: 15px;
+    }
+
+    .heading h1 {
+        font-size: 32px;
+    }
+
+    .heading p {
+        font-size: 14px;
+    }
+
+    .section,
+    .orderSummary {
+        padding: 18px;
+        border-radius: 13px;
+    }
+
+    .section h2 {
+        font-size: 21px;
+        gap: 12px;
+    }
+
+    .section h2 span {
+        width: 35px;
+        height: 35px;
+        font-size: 18px;
+    }
+
+    .inputGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .fullWidth {
+        grid-column: auto;
+    }
+
+    .product {
+        gap: 12px;
+    }
+
+    .productImage {
+        width: 75px;
+        height: 70px;
+    }
+
+    .productInfo h3 {
+        font-size: 16px;
+    }
+
+    .productInfo p {
+        font-size: 13px;
+    }
+
+    .product>strong {
+        font-size: 15px;
+    }
+
+    .total h3 {
+        font-size: 22px;
+    }
+
+    .total strong {
+        font-size: 23px;
+    }
+
+    .placeOrder {
+        height: 58px;
+        font-size: 18px;
+    }
+
+}

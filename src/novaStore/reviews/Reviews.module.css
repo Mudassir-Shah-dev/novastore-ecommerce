@@ -1,0 +1,596 @@
+/* ==============================
+   Reviews Section
+================================= */
+
+.reviews {
+    width: 100%;
+    padding: 100px 4%;
+    background: #fafafa;
+    overflow: hidden;
+    scroll-margin-top: 80px;
+    box-sizing: border-box;
+
+    opacity: 0;
+    transform: translateY(140px);
+
+    transition:
+        opacity 1.2s ease,
+        transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ==============================
+   Heading
+================================= */
+
+.heading {
+    text-align: center;
+    margin-bottom: 75px;
+}
+
+.label {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 20px;
+}
+
+.label span {
+    width: 75px;
+    height: 2px;
+    background: #111;
+}
+
+.label p {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.heading h1 {
+    font-size: clamp(30px, 4vw, 58px);
+    font-weight: 750;
+    color: #111;
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    font-size: 21px;
+    color: #555;
+}
+
+/* ==============================
+   Review Submission Form
+================================= */
+
+.reviewForm {
+    width: 100%;
+    max-width: 650px;
+    margin: 0 auto 75px;
+    padding: 35px;
+
+    background: #fff;
+    border: 1px solid #e5e5e5;
+    border-radius: 20px;
+
+    box-sizing: border-box;
+}
+
+.reviewForm h2 {
+    font-size: 25px;
+    margin-bottom: 25px;
+    color: #111;
+}
+
+.reviewForm form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.reviewForm label {
+    font-weight: 600;
+    color: #111;
+}
+
+.ratingInput {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.ratingInput button {
+    border: none;
+    background: none;
+    color: #ccc;
+    font-size: 32px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.ratingInput button:hover {
+    transform: scale(1.2);
+}
+
+.ratingInput .selectedStar {
+    color: #111;
+}
+
+.reviewForm textarea {
+    width: 100%;
+    min-height: 120px;
+    padding: 15px;
+
+    border: 1px solid #ccc;
+    border-radius: 10px;
+
+    resize: vertical;
+    font: inherit;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.reviewForm textarea:focus {
+    border-color: #111;
+}
+
+.submitReview {
+    padding: 14px 20px;
+    background: #111;
+    color: #fff;
+    border: 1px solid #111;
+    border-radius: 8px;
+
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.submitReview:hover {
+    background: #fff;
+    color: #111;
+}
+
+.submitReview:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ==============================
+   Review Grid
+================================= */
+
+.reviewGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 30px;
+
+    max-width: 1500px;
+    margin: auto;
+}
+
+/* ==============================
+   Review Cards
+================================= */
+
+.reviewCard {
+    min-width: 0;
+    min-height: 335px;
+
+    background: #fff;
+    border: 1px solid #e5e5e5;
+    border-radius: 28px;
+
+    padding: 35px 40px;
+    overflow: hidden;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.06);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        background 0.3s ease;
+
+    transition-delay: calc(var(--card-index) * 0.12s);
+}
+
+.reviewCard:hover {
+    transform: translateY(-9px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+}
+
+/* Featured Card */
+
+.featured {
+    background: #111;
+    color: #fff;
+    border-color: #111;
+}
+
+.featured .reviewText,
+.featured .customerInfo h3 {
+    color: #fff;
+}
+
+.featured .quote,
+.featured .stars {
+    color: #fff;
+}
+
+/* ==============================
+   Quote
+================================= */
+
+.quote {
+    font-size: 75px;
+    font-weight: 800;
+    line-height: 0.8;
+    color: #111;
+    height: 55px;
+}
+
+/* ==============================
+   Review Text
+================================= */
+
+.reviewText {
+    font-size: 20px;
+    line-height: 1.5;
+    color: #222;
+    margin-bottom: 25px;
+    flex-grow: 1;
+
+    overflow-wrap: anywhere;
+}
+
+/* ==============================
+   Customer Information
+================================= */
+
+.customer {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    min-width: 0;
+}
+
+.avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: #dedede;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 32px;
+    font-weight: 600;
+    color: #111;
+    flex-shrink: 0;
+}
+
+.featured .avatar {
+    background: #fff;
+}
+
+.customerInfo {
+    flex: 1;
+    min-width: 0;
+}
+
+.customerInfo h3 {
+    font-size: 19px;
+    color: #111;
+    margin-bottom: 5px;
+
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    line-height: 1.4;
+}
+
+.stars {
+    font-size: 25px;
+    letter-spacing: 1px;
+    color: #111;
+    overflow-wrap: anywhere;
+}
+
+/* ==============================
+   Pagination
+================================= */
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    margin-top: 65px;
+}
+
+.pagination button {
+    width: 15px;
+    height: 15px;
+
+    border: none;
+    border-radius: 50%;
+    background: #ccc;
+
+    cursor: pointer;
+
+    transition:
+        background 0.3s ease,
+        transform 0.3s ease;
+}
+
+.pagination button:hover {
+    transform: scale(1.2);
+}
+
+.pagination .activeDot {
+    background: #111;
+}
+
+/* ==============================
+   Delete Review
+================================= */
+
+.deleteReview {
+    align-self: flex-start;
+    margin-top: 15px;
+    padding: 8px 13px;
+
+    background: transparent;
+    border: 1px solid currentColor;
+    border-radius: 6px;
+
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.deleteReview:hover {
+    background: #111;
+    color: #fff;
+}
+
+.featured .deleteReview:hover {
+    background: #fff;
+    color: #111;
+}
+
+/* ==============================
+   Tablet Responsive
+================================= */
+
+@media (max-width: 1024px) {
+
+    .reviews {
+        padding: 80px 4%;
+    }
+
+    .reviewGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+    }
+
+    .reviewCard {
+        padding: 30px;
+    }
+
+    .reviewText {
+        font-size: 18px;
+    }
+
+    .avatar {
+        width: 60px;
+        height: 60px;
+        font-size: 27px;
+    }
+
+    .customerInfo h3 {
+        font-size: 17px;
+    }
+
+    .stars {
+        font-size: 21px;
+    }
+}
+
+/* ==============================
+   Mobile Responsive
+================================= */
+
+@media (max-width: 600px) {
+
+    .reviews {
+        padding: 65px 5%;
+    }
+
+    .heading {
+        margin-bottom: 40px;
+    }
+
+    .label {
+        gap: 14px;
+        margin-bottom: 15px;
+    }
+
+    .label span {
+        width: 40px;
+    }
+
+    .label p {
+        font-size: 14px;
+    }
+
+    .heading h1 {
+        font-size: 29px;
+        line-height: 1.2;
+    }
+
+    .subtitle {
+        font-size: 15px;
+        line-height: 1.5;
+    }
+
+    /* Review Form */
+
+    .reviewForm {
+        padding: 25px 20px;
+        margin-bottom: 45px;
+        border-radius: 15px;
+    }
+
+    .reviewForm h2 {
+        font-size: 21px;
+    }
+
+    .reviewForm textarea {
+        min-height: 110px;
+        font-size: 14px;
+    }
+
+    .ratingInput button {
+        font-size: 29px;
+    }
+
+    .submitReview {
+        padding: 13px;
+    }
+
+    /* Review Cards */
+
+    .reviewGrid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .reviewCard {
+        min-height: 280px;
+        padding: 25px;
+        border-radius: 20px;
+    }
+
+    .quote {
+        font-size: 65px;
+        height: 48px;
+    }
+
+    .reviewText {
+        font-size: 17px;
+        line-height: 1.5;
+    }
+
+    .customer {
+        gap: 14px;
+    }
+
+    .avatar {
+        width: 52px;
+        height: 52px;
+        font-size: 24px;
+    }
+
+    .customerInfo h3 {
+        font-size: 15px;
+    }
+
+    .stars {
+        font-size: 19px;
+    }
+
+    .deleteReview {
+        font-size: 12px;
+    }
+
+    /* Pagination */
+
+    .pagination {
+        gap: 13px;
+        margin-top: 40px;
+    }
+
+    .pagination button {
+        width: 12px;
+        height: 12px;
+    }
+}
+
+/* ==============================
+   Extra Small Mobile
+================================= */
+
+@media (max-width: 360px) {
+
+    .reviews {
+        padding: 55px 4%;
+    }
+
+    .heading h1 {
+        font-size: 25px;
+    }
+
+    .subtitle {
+        font-size: 13px;
+    }
+
+    .reviewForm {
+        padding: 20px 15px;
+    }
+
+    .reviewForm h2 {
+        font-size: 19px;
+    }
+
+    .reviewCard {
+        padding: 20px;
+        min-height: 260px;
+    }
+
+    .reviewText {
+        font-size: 15px;
+    }
+
+    .avatar {
+        width: 45px;
+        height: 45px;
+        font-size: 21px;
+    }
+
+    .customerInfo h3 {
+        font-size: 14px;
+    }
+
+    .stars {
+        font-size: 17px;
+    }
+}
+
+/* ==============================
+   Reduced Motion
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .reviews {
+        transition: none;
+        transform: none;
+    }
+
+    .reviewCard,
+    .pagination button,
+    .ratingInput button,
+    .submitReview,
+    .deleteReview {
+        transition: none !important;
+    }
+}

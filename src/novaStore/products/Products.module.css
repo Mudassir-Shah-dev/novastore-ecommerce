@@ -1,0 +1,357 @@
+/* ==============================
+   Featured Products Section
+================================= */
+
+.feature {
+    width: 100%;
+    min-height: 800px;
+    padding: 40px 0;
+    box-sizing: border-box;
+}
+
+/* ==============================
+   Section Header
+================================= */
+
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 0 30px;
+}
+
+.top h1 {
+    margin: 0;
+}
+
+.btn {
+    flex-shrink: 0;
+    width: 120px;
+    height: 45px;
+    cursor: pointer;
+}
+
+/* ==============================
+   Products Grid
+================================= */
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 25px;
+    padding: 30px;
+    box-sizing: border-box;
+}
+
+/* ==============================
+   Product Card
+================================= */
+
+.productCard {
+    min-width: 0;
+    background-color: #f5f5f5;
+    border-radius: 12px;
+    overflow: hidden;
+
+    transition: transform 0.3s ease;
+}
+
+.productCard:hover {
+    transform: translateY(-5px);
+}
+
+/* ==============================
+   Product Image
+================================= */
+
+.productImage {
+    height: 180px;
+    width: 100%;
+
+    position: relative;
+    background-color: #f5f5f5;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+}
+
+.productImage img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+
+    padding: 10px;
+    padding-top: 15px;
+    box-sizing: border-box;
+
+    transition: transform 0.3s ease;
+}
+
+.productCard:hover .productImage img {
+    transform: scale(1.05);
+}
+
+/* ==============================
+   Wishlist Button
+================================= */
+
+.wishlist {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+
+    background: transparent;
+    border: none;
+
+    font-size: 23px;
+    cursor: pointer;
+    color: #111;
+
+    transition: all 0.3s ease;
+}
+
+.active {
+    color: red;
+}
+
+.wishlist:hover {
+    transform: scale(1.15);
+}
+
+/* ==============================
+   Product Information
+================================= */
+
+.productInfo {
+    padding: 12px 14px 14px;
+}
+
+.productInfo h3 {
+    font-size: 14px;
+    font-weight: 600;
+    margin: 0 0 7px;
+    overflow-wrap: anywhere;
+}
+
+.rating {
+    font-size: 12px;
+    margin-bottom: 8px;
+    color: #111;
+}
+
+.productInfo h4 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+/* ==============================
+   Add To Cart Button
+================================= */
+
+.cartBtn {
+    width: 100%;
+    min-height: 36px;
+
+    background-color: #111;
+    color: white;
+
+    border: none;
+    border-radius: 7px;
+
+    cursor: pointer;
+    font-size: 12px;
+
+    transition: background-color 0.3s ease;
+}
+
+.cartBtn:hover {
+    background-color: #444;
+}
+
+/* ==============================
+   Tablet Responsive
+================================= */
+
+@media (max-width: 1024px) {
+
+    .products {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+        padding: 25px;
+    }
+
+    .productImage {
+        height: 170px;
+    }
+}
+
+/* ==============================
+   Small Tablet
+================================= */
+
+@media (max-width: 768px) {
+
+    .feature {
+        min-height: auto;
+        padding: 30px 0;
+    }
+
+    .top {
+        padding: 0 20px;
+    }
+
+    .top h1 {
+        font-size: 25px;
+    }
+
+    .products {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+        padding: 20px;
+    }
+
+    .productImage {
+        height: 165px;
+    }
+
+    .productInfo {
+        padding: 10px;
+    }
+}
+
+/* ==============================
+   Mobile Responsive
+================================= */
+
+@media (max-width: 480px) {
+
+    .feature {
+        padding: 25px 0;
+    }
+
+    .top {
+        padding: 0 15px;
+        gap: 10px;
+    }
+
+    .top h1 {
+        font-size: 21px;
+    }
+
+    .btn {
+        width: 95px;
+        height: 38px;
+        font-size: 12px;
+    }
+
+    .products {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        padding: 15px;
+    }
+
+    .productCard {
+        border-radius: 9px;
+    }
+
+    .productImage {
+        height: 125px;
+    }
+
+    .productImage img {
+        padding: 7px;
+    }
+
+    .wishlist {
+        top: 6px;
+        right: 6px;
+        font-size: 20px;
+    }
+
+    .productInfo {
+        padding: 9px;
+    }
+
+    .productInfo h3 {
+        font-size: 12px;
+    }
+
+    .rating {
+        font-size: 11px;
+    }
+
+    .productInfo h4 {
+        font-size: 14px;
+        margin-bottom: 8px;
+    }
+
+    .cartBtn {
+        min-height: 34px;
+        font-size: 11px;
+    }
+}
+
+/* ==============================
+   Extra Small Mobile
+================================= */
+
+@media (max-width: 360px) {
+
+    .top h1 {
+        font-size: 19px;
+    }
+
+    .btn {
+        width: 85px;
+        height: 35px;
+        font-size: 11px;
+    }
+
+    .products {
+        gap: 9px;
+        padding: 10px;
+    }
+
+    .productImage {
+        height: 110px;
+    }
+
+    .productInfo {
+        padding: 8px;
+    }
+
+    .productInfo h3 {
+        font-size: 11px;
+    }
+
+    .rating {
+        font-size: 10px;
+    }
+
+    .productInfo h4 {
+        font-size: 13px;
+    }
+
+    .cartBtn {
+        font-size: 10px;
+    }
+}
+
+/* ==============================
+   Reduced Motion
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .productCard,
+    .productImage img,
+    .wishlist,
+    .cartBtn {
+        transition: none !important;
+    }
+}

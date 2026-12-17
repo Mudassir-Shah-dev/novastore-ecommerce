@@ -1,0 +1,315 @@
+/* ==============================
+   Hero Section
+================================= */
+
+.hero {
+    width: 100%;
+    min-height: 510px;
+    box-sizing: border-box;
+    position: relative;
+    overflow: hidden;
+
+    background-color: #111111;
+    background-image: url('./Novahero.png');
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+
+    color: #ffffff;
+
+    display: flex;
+    align-items: center;
+    padding: 0 8%;
+}
+
+/* ==============================
+   Main Container
+================================= */
+
+.container {
+    width: 100%;
+    position: relative;
+    z-index: 2;
+}
+
+.heroImage {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+}
+
+/* ==============================
+   Hero Content
+================================= */
+
+.heroContent {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    max-width: 100%;
+}
+
+.head {
+    text-align: left;
+    width: 100%;
+}
+
+.head h1 {
+    color: white;
+    margin: 0;
+    line-height: 1.1;
+
+    animation: slideUp 0.9s ease forwards;
+    opacity: 0;
+
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+/* Heading Animations */
+
+.head h1:nth-child(1) {
+    animation-delay: 0.3s;
+}
+
+.head h1:nth-child(2) {
+    animation-delay: 0.5s;
+}
+
+.head h1:nth-child(3) {
+    animation-delay: 0.7s;
+}
+
+/* Other Content Animations */
+
+.heroContent h3,
+.heroContent p,
+.heroContent .btn {
+    animation: slideUp 0.8s ease forwards;
+    opacity: 0;
+}
+
+.heroContent h3 {
+    animation-delay: 0.2s;
+    transition: letter-spacing 0.3s ease;
+}
+
+.heroContent p {
+    transition: color 0.3s ease;
+}
+
+.btn {
+    margin-top: 10px;
+}
+
+/* ==============================
+   Slide Up Animation
+================================= */
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==============================
+   Hover Effects
+================================= */
+
+.head h1:hover {
+    color: #bdbdbd;
+    transform: translateX(8px);
+}
+
+.heroContent h3:hover {
+    letter-spacing: 3px;
+}
+
+.heroContent p:hover {
+    color: #bdbdbd;
+}
+
+/* ==============================
+   Button
+================================= */
+
+.btn button {
+    height: 45px;
+    width: 170px;
+    border-radius: 10px;
+
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn button:hover {
+    background-color: #222;
+    color: white;
+    transform: translateY(-4px);
+    box-shadow: 0 6px 18px rgba(255, 255, 255, 0.15);
+}
+
+.btn button:active {
+    transform: scale(0.96);
+}
+
+/* ==============================
+   Tablet Responsive
+================================= */
+
+@media (max-width: 1024px) {
+
+    .hero {
+        min-height: 460px;
+        padding: 0 6%;
+        background-position: center center;
+    }
+
+    .head h1 {
+        font-size: clamp(38px, 5.5vw, 55px);
+    }
+
+    .heroContent h3 {
+        font-size: 14px;
+    }
+
+    .heroContent p {
+        font-size: 15px;
+    }
+}
+
+/* ==============================
+   Mobile Responsive
+================================= */
+
+@media (max-width: 768px) {
+
+    .hero {
+        min-height: 430px;
+        padding: 0 5%;
+
+        background-position: 60% center;
+    }
+
+    .heroContent {
+        max-width: 85%;
+    }
+
+    .head h1 {
+        font-size: clamp(34px, 6vw, 46px);
+        line-height: 1.15;
+    }
+
+    .heroContent h3 {
+        font-size: 13px;
+    }
+
+    .heroContent p {
+        font-size: 14px;
+        margin-top: 12px;
+    }
+
+    .btn button {
+        width: 155px;
+        height: 43px;
+    }
+}
+
+/* ==============================
+   Small Mobile
+================================= */
+
+@media (max-width: 480px) {
+
+    .hero {
+        min-height: 390px;
+        padding: 0 5%;
+
+        background-position: 62% center;
+    }
+
+    .heroContent {
+        max-width: 100%;
+    }
+
+    .heroContent h3 {
+        font-size: 11px;
+        letter-spacing: 1px;
+    }
+
+    .head h1 {
+        font-size: clamp(29px, 8vw, 38px);
+        line-height: 1.18;
+    }
+
+    .heroContent p {
+        font-size: 12px;
+        margin-top: 10px;
+    }
+
+    .btn {
+        margin-top: 8px;
+    }
+
+    .btn button {
+        width: 145px;
+        height: 41px;
+        font-size: 13px;
+    }
+}
+
+/* ==============================
+   Extra Small Mobile
+================================= */
+
+@media (max-width: 360px) {
+
+    .hero {
+        min-height: 360px;
+        padding: 0 4%;
+        background-position: 65% center;
+    }
+
+    .head h1 {
+        font-size: 29px;
+    }
+
+    .heroContent h3 {
+        font-size: 10px;
+    }
+
+    .heroContent p {
+        font-size: 11px;
+    }
+
+    .btn button {
+        width: 135px;
+        height: 39px;
+    }
+}
+
+/* ==============================
+   Reduced Motion
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .heroContent h3,
+    .heroContent p,
+    .heroContent .btn,
+    .head h1 {
+        animation: none;
+        opacity: 1;
+    }
+
+    .hero *,
+    .hero *::before,
+    .hero *::after {
+        transition: none !important;
+    }
+}

@@ -1,0 +1,468 @@
+/* ==============================
+   Navbar Main Container
+================================= */
+
+.navbar {
+    width: 100%;
+    min-height: 80px;
+    padding: 0 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    background-color: #ffffff;
+    border-bottom: 1px solid #eeeeee;
+    box-sizing: border-box;
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    animation: slideDown 0.8s ease-out both;
+}
+
+/* ==============================
+   Entrance Animation
+================================= */
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-100%);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==============================
+   Logo
+================================= */
+
+.logo {
+    flex-shrink: 0;
+}
+
+.logo a {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: #000000;
+    text-decoration: none;
+    transition: opacity 0.3s ease;
+}
+
+.logo a:hover {
+    opacity: 0.65;
+}
+
+/* ==============================
+   Navigation Links
+================================= */
+
+.navLinks {
+    display: flex;
+    align-items: center;
+    gap: 38px;
+}
+
+.navLinks a {
+    color: #222222;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.navLinks a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -7px;
+    width: 0;
+    height: 2px;
+    background-color: #000000;
+    transition: width 0.3s ease;
+}
+
+.navLinks a:hover {
+    color: #777777;
+}
+
+.navLinks a:hover::after {
+    width: 100%;
+}
+
+/* ==============================
+   Navbar Actions
+================================= */
+
+.navActions {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-shrink: 0;
+}
+
+.navActions>div:first-child {
+    position: relative;
+}
+
+.iconButton {
+    position: relative;
+    background: none;
+    border: none;
+    padding: 5px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #000000;
+    cursor: pointer;
+
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.iconButton svg {
+    width: 21px;
+    height: 21px;
+    stroke-width: 1.8;
+}
+
+.iconButton:hover {
+    transform: translateY(-3px);
+    opacity: 0.6;
+}
+
+/* Search Input */
+
+.navActions input {
+    position: absolute;
+    top: calc(100% + 15px);
+    right: 0;
+    width: 230px;
+    max-width: calc(100vw - 35px);
+    padding: 12px 14px;
+
+    border: 1px solid #dddddd;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #000000;
+
+    font-size: 14px;
+    outline: none;
+    box-sizing: border-box;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+.navActions input:focus {
+    border-color: #000000;
+}
+
+/* ==============================
+   Cart Counter
+================================= */
+
+.cartCount {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+
+    background: black;
+    color: white;
+
+    min-width: 19px;
+    height: 19px;
+    padding: 0 3px;
+    box-sizing: border-box;
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* Wishlist Counter */
+
+.wishlistCount {
+    position: absolute;
+    top: -7px;
+    right: -8px;
+
+    min-width: 17px;
+    height: 17px;
+    padding: 0 3px;
+
+    background-color: black;
+    color: white;
+    border-radius: 50%;
+
+    font-size: 11px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 600;
+}
+
+/* ==============================
+   Profile Section
+================================= */
+
+.profileContainer {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.profileButton {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
+    background: none;
+    border: none;
+    color: #000000;
+    cursor: pointer;
+
+    transition: opacity 0.3s ease;
+}
+
+.profileButton svg {
+    width: 21px;
+    height: 21px;
+}
+
+.profileButton:hover {
+    opacity: 0.6;
+}
+
+/* Profile Dropdown */
+
+.profileDropdown {
+    position: absolute;
+    top: 40px;
+    right: 0;
+
+    width: 170px;
+    padding: 12px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    background-color: #ffffff;
+    border: 1px solid #eeeeee;
+    border-radius: 8px;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+.profileDropdown a,
+.profileDropdown button {
+    color: #222222;
+    font-size: 14px;
+    text-decoration: none;
+    text-align: left;
+
+    background: none;
+    border: none;
+    cursor: pointer;
+
+    transition: color 0.2s ease;
+}
+
+.profileDropdown a:hover,
+.profileDropdown button:hover {
+    color: #888888;
+}
+
+/* ==============================
+   Mobile Menu Toggle
+================================= */
+
+.menuToggle {
+    display: none;
+    background: none;
+    border: none;
+    color: #000000;
+    cursor: pointer;
+    padding: 5px;
+    flex-shrink: 0;
+}
+
+.menuToggle svg {
+    width: 23px;
+    height: 23px;
+}
+
+/* ==============================
+   Tablet Responsive
+================================= */
+
+@media (max-width: 900px) {
+
+    .navbar {
+        min-height: 70px;
+        padding: 0 4%;
+        gap: 12px;
+    }
+
+    .logo a {
+        font-size: 22px;
+    }
+
+    .navLinks {
+        display: none;
+
+        position: absolute;
+        top: 100%;
+        left: 0;
+
+        width: 100%;
+        padding: 25px 15px;
+
+        background-color: #ffffff;
+
+        flex-direction: column;
+        align-items: center;
+        gap: 25px;
+
+        border-bottom: 1px solid #eeeeee;
+        box-sizing: border-box;
+    }
+
+    .navLinks.active {
+        display: flex;
+    }
+
+    .navActions {
+        gap: 15px;
+    }
+
+    .iconButton svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .menuToggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+}
+
+/* ==============================
+   Mobile Responsive
+================================= */
+
+@media (max-width: 480px) {
+
+    .navbar {
+        min-height: 65px;
+        padding: 0 4%;
+        gap: 8px;
+    }
+
+    .logo a {
+        font-size: 19px;
+        letter-spacing: -0.7px;
+    }
+
+    .navActions {
+        gap: 9px;
+    }
+
+    .iconButton {
+        padding: 4px;
+    }
+
+    .iconButton svg {
+        width: 19px;
+        height: 19px;
+    }
+
+    .profileButton {
+        gap: 0;
+    }
+
+    .profileButton svg {
+        width: 19px;
+        height: 19px;
+    }
+
+    .profileButton svg:last-child {
+        display: none;
+    }
+
+    .menuToggle svg {
+        width: 21px;
+        height: 21px;
+    }
+
+    .navLinks {
+        padding: 22px 15px;
+        gap: 23px;
+    }
+
+    .navActions input {
+        width: 190px;
+    }
+}
+
+/* ==============================
+   Small Mobile Devices
+================================= */
+
+@media (max-width: 360px) {
+
+    .navbar {
+        padding: 0 3%;
+        gap: 5px;
+    }
+
+    .logo a {
+        font-size: 17px;
+    }
+
+    .navActions {
+        gap: 6px;
+    }
+
+    .iconButton svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    .menuToggle {
+        padding: 3px;
+    }
+
+    .menuToggle svg {
+        width: 20px;
+        height: 20px;
+    }
+}
+
+/* ==============================
+   Reduced Motion
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .navbar {
+        animation: none;
+    }
+
+    .navbar *,
+    .navbar *::before,
+    .navbar *::after {
+        transition: none !important;
+    }
+}

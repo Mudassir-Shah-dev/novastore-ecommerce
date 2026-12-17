@@ -1,0 +1,312 @@
+/* Main Page */
+.container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f5f5f5;
+    padding: 30px 20px;
+}
+
+/* Login Wrapper */
+.wrapper {
+    width: 100%;
+    max-width: 460px;
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.07);
+    animation: fadeIn 0.7s ease;
+}
+
+/* Brand */
+.brand {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.brand h2 {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #000000;
+}
+
+/* Header */
+.header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #111111;
+    margin-bottom: 8px;
+}
+
+.header p {
+    font-size: 14px;
+    color: #777777;
+    line-height: 1.5;
+}
+
+/* Form */
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* Individual Form Groups */
+.formGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.formGroup label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #222222;
+}
+
+.formGroup input {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 13px 14px;
+    border: 1px solid #dddddd;
+    border-radius: 6px;
+    outline: none;
+    font-size: 14px;
+    background: #ffffff;
+    transition: all 0.3s ease;
+}
+
+.formGroup input::placeholder {
+    color: #aaaaaa;
+}
+
+.formGroup input:focus {
+    border-color: #000000;
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.07);
+}
+
+/* Forgot Password */
+.forgotPassword {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: -5px;
+}
+
+.forgotPassword a {
+    font-size: 13px;
+    font-weight: 600;
+    color: #000000;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.forgotPassword a:hover {
+    color: #777777;
+    text-decoration: underline;
+}
+
+/* Login Button */
+.loginButton {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px;
+    background: #000000;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.loginButton:hover {
+    background: #333333;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+.loginButton:active {
+    transform: translateY(0);
+}
+
+/* Divider */
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 24px 0;
+    color: #999999;
+    font-size: 12px;
+}
+
+.divider::before,
+.divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #e5e5e5;
+}
+
+/* Google Button */
+.googleButton {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px;
+    background: #ffffff;
+    color: #222222;
+    border: 1px solid #dddddd;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.googleButton:hover {
+    background: #f5f5f5;
+    border-color: #000000;
+    transform: translateY(-2px);
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    margin-top: 25px;
+}
+
+.footer p {
+    font-size: 14px;
+    color: #777777;
+    line-height: 1.6;
+}
+
+.footer a {
+    color: #000000;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer a:hover {
+    color: #777777;
+    text-decoration: underline;
+}
+
+/* Page Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+    .container {
+        padding: 35px 20px;
+    }
+
+    .wrapper {
+        max-width: 440px;
+        padding: 35px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .container {
+        padding: 24px 15px;
+        align-items: flex-start;
+    }
+
+    .wrapper {
+        padding: 28px 22px;
+        border-radius: 10px;
+    }
+
+    .brand {
+        margin-bottom: 24px;
+    }
+
+    .brand h2 {
+        font-size: 25px;
+    }
+
+    .header {
+        margin-bottom: 24px;
+    }
+
+    .header h1 {
+        font-size: 24px;
+    }
+
+    .header p {
+        font-size: 13px;
+    }
+
+    .form {
+        gap: 16px;
+    }
+
+    .formGroup input {
+        padding: 12px;
+    }
+
+    .divider {
+        margin: 21px 0;
+    }
+
+    .footer {
+        margin-top: 22px;
+    }
+}
+
+/* Small Mobile */
+@media (max-width: 360px) {
+    .container {
+        padding: 18px 10px;
+    }
+
+    .wrapper {
+        padding: 25px 17px;
+    }
+
+    .brand h2 {
+        font-size: 23px;
+    }
+
+    .header h1 {
+        font-size: 22px;
+    }
+
+    .footer p {
+        font-size: 13px;
+    }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+
+    .wrapper,
+    .loginButton,
+    .googleButton,
+    .footer a,
+    .forgotPassword a {
+        animation: none;
+        transition: none;
+    }
+}
